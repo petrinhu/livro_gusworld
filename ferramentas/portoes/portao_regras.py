@@ -29,7 +29,8 @@ FILTRO_EXIGIDO = (
 # Hashes de blob aprovados de arquivo de confianca (SG-02): mudar o arquivo muda o hash e exige novo aprovado.
 APROVADOS = {
     ".github/workflows/sigilo.yml": ("0fc73b5f413865d904f4a4e16e85db2552994c9f",
-                                     "4cf12b5b543bb1a9759337449fea38ea522be7c9"),
+                                     "4cf12b5b543bb1a9759337449fea38ea522be7c9",
+                                     "73afa540c5cb022126f0833f983cf37d78c9bb58"),
     "ferramentas/portoes/ci-bootstrap.sh": ("1283099e74cbe46d55116e5951ed5eb4fa305cf9",),
 }
 

@@ -112,7 +112,7 @@ A montagem tem o próprio autoteste, sem argumentos: `bash ferramentas/montagem/
 O workflow `.github/workflows/sigilo.yml` roda em `push` e em `pull_request`, com permissão só de leitura. Antes de qualquer coisa do checkout, o passo confere o hash do bootstrap fixado no próprio workflow e roda o bootstrap a partir do banco de objetos. Ele faz dois passos:
 
 1. `sh ferramentas/portoes/ci-bootstrap.sh`: julga o histórico pelo portão da base. Confere cada blob fora da lista de caminhos em claro usando só o cabeçalho cifrado e uma heurística de texto legível. Reprova se a saída não trouxer as linhas de contagem exigidas.
-2. gitleaks 8.30.1, com SHA-256 fixo e sem artefato público. Ele varre o histórico inteiro, todo ramo e toda tag, e reprova com contagem de commits zero ou ilegível.
+2. gitleaks 8.30.1, com SHA-256 fixo e sem artefato público. Ele varre o histórico inteiro, todo ramo e toda tag, também o que muda dentro de um commit de mescla, e reprova com contagem de commits zero ou ilegível ou quando o git falha no meio.
 
 O veredito é lido duas vezes: a segunda leitura é a função `confere_saida`, em shell, no bootstrap fixado (CI) e no `confiavel.sh` (local). Ela reprova com linha `FALHOU` ou `ERRO`, contagem diferente de zero, linha repetida ou linha de contagem ausente. O portão é extraído só da subárvore `ferramentas/portoes`, sem atributos da raiz.
 
